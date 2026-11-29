@@ -3,7 +3,14 @@ uvicorn
 python-dotenv
 python-multipart
 pydantic
+pydantic-settings
+email-validator
 SQLAlchemy
+PyMySQL
+bcrypt
+PyJWT
+python-jose[cryptography]
+passlib[bcrypt]
 cryptography
 requests
 httpx
@@ -15,4 +22,5 @@ joblib
 xgboost
 PyPDF2
 google-genai
+google-generativeai
 Markdown
