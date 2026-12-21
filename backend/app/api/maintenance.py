@@ -1,6 +1,7 @@
 from typing import List
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
+from backend.app.api.sensors import restore_machine_after_maintenance
 from backend.app.core.security import get_current_user, require_roles
 from backend.app.db.database import get_db
 from backend.app.models.db_models import Machine, MaintenanceRecord, User
@@ -34,6 +35,11 @@ def log_maintenance(
     db.add(record)
     db.commit()
     db.refresh(record)
+
+    # Closed-loop recovery: restore machine only after maintenance is marked Completed
+    if (payload.status or "").strip().lower() == "completed":
+        restore_machine_after_maintenance(machine, db)
+
     return record
 
 
