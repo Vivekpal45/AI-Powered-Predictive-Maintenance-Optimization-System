@@ -14,12 +14,11 @@ passlib[bcrypt]
 cryptography
 requests
 httpx
-numpy==1.26.4
-pandas
-scikit-learn
-scipy
-joblib
-xgboost
+numpy==2.2.6
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.15.3
+joblib==1.6.0
 PyPDF2
 google-genai
 google-generativeai
